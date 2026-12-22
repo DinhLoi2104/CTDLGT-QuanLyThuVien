@@ -2,7 +2,7 @@
 
 ## Demo nhóm trong 3 phút
 
-Chạy Demo.bat từ bản giải nén. Mỗi lần bắt đầu có 8 bản trống giao dịch. Dữ liệu thử được cách ly với kho thật. Trước buổi trình bày, có thể mở Phòng thí nghiệm DSA để chạy thử trên máy.
+Chạy Demo.bat từ bản giải nén. Mỗi lần bắt đầu có 8 bản trống giao dịch. Dữ liệu thử được cách ly với kho thật. Trước buổi trình bày, chạy KiemTra.bat và giữ cửa sổ kết quả để trình bày hiệu năng.
 
 | Thời gian | Thao tác | Kết quả cần chỉ ra |
 |---|---|---|
@@ -10,7 +10,7 @@ Chạy Demo.bat từ bản giải nén. Mỗi lần bắt đầu có 8 bản tr�
 | 25–50 giây | Kho tài liệu → từ 2020 đến 2020, sắp năm | 101 trước 104, cả hai cùng năm. |
 | 50–100 giây | Mượn 101 cho thẻ 1, mượn 104 cho thẻ 2. Đặt chờ 104 cho 3 rồi 4. Mở Hàng chờ. | 3 đứng trước 4. Nếu còn thời gian, thử đăng ký trùng thẻ 3. |
 | 100–130 giây | Trả 104 bằng thẻ 2. Tra cứu lại 104 và mở Tổng quan. | 3 đang giữ, 4 còn chờ. Lão Hạc xếp đầu với 1 chờ, 2 lượt mượn. Mã 101 đứng sau. |
-| 130–180 giây | Phòng thí nghiệm DSA → Chạy benchmark | Đọc hai mốc, số truy vấn và đơn vị. So cùng cặp phương pháp, nêu ảnh hưởng của số kết quả. |
+| 130–180 giây | Chuyển sang cửa sổ kết quả KiemTra.bat | Đọc hai mốc, số truy vấn và đơn vị. So cùng cặp phương pháp, nêu ảnh hưởng của số kết quả. |
 
 Chuỗi thao tác chính đã được chạy qua API trên bản demo. Cần tập trực tiếp để kiểm tra thời gian thực tế. Dừng bằng Ctrl+C trước khi chạy phiên demo mới.
 

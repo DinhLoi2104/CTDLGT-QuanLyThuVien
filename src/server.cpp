@@ -18,19 +18,15 @@ using Socket = int;
 #include <cerrno>
 #include <cstdlib>
 #include <algorithm>
-#include <chrono>
 #include <cctype>
-#include <cmath>
 #include <fstream>
 #include <iostream>
 #include <map>
-#include <random>
 #include <sstream>
 #include <string>
 #include <vector>
 
 using namespace std;
-using Clock = chrono::steady_clock;
 
 #ifdef _WIN32
 void dongSocket(Socket s) { closesocket(s); }
@@ -291,63 +287,6 @@ string priorityList(const ThuVien& tv) {
     return out.str();
 }
 
-string benchmarkData() {
-    ostringstream out;
-    out << "{\"results\":[";
-    int sizes[] = {10000, 100000};
-    for (int z = 0; z < 2; z++) {
-        int n = sizes[z];
-        ThuVien test;
-        for (int i = 1; i <= n; i++) test.them(i, "Tai lieu " + to_string(i), "Tac gia mau", 1800 + i / 1000, true);
-        test.ketThucNap();
-        const auto& ds = test.danhSach();
-        vector<int> ids(200);
-        for (int i = 0; i < 200; i++) ids[i] = 1 + ((i * 7919) % n);
-        volatile int sink = 0;
-        vector<const Sach*> hashed(ids.size()), scanned(ids.size());
-        auto start = Clock::now();
-        for (size_t i = 0; i < ids.size(); i++) {
-            hashed[i] = test.tim(ids[i]);
-            if (hashed[i]) sink += hashed[i]->ma;
-        }
-        double hashMs = chrono::duration<double, milli>(Clock::now() - start).count();
-        start = Clock::now();
-        for (size_t i = 0; i < ids.size(); i++) {
-            for (int j = 0; j < n; j++) if (ds[j].ma == ids[i]) {
-                scanned[i] = &ds[j];
-                sink += ds[j].ma;
-                break;
-            }
-        }
-        double linearMs = chrono::duration<double, milli>(Clock::now() - start).count();
-        if (hashed != scanned) throw runtime_error("MC1 benchmark validation failed");
-        vector<pair<int, int>> ranges(100);
-        for (int i = 0; i < 100; i++) {
-            int y = 1800 + ((i * 7) % max(1, n / 1000));
-            ranges[i] = {y, y + 1};
-        }
-        vector<vector<int>> binaryIds(ranges.size()), scanIds(ranges.size());
-        start = Clock::now();
-        for (size_t i = 0; i < ranges.size(); i++) {
-            auto found = test.khoang(ranges[i].first, ranges[i].second);
-            for (const Sach* s : found) binaryIds[i].push_back(s->ma);
-        }
-        double binaryMs = chrono::duration<double, milli>(Clock::now() - start).count();
-        start = Clock::now();
-        for (size_t i = 0; i < ranges.size(); i++) {
-            for (int j = 0; j < n; j++) if (ds[j].nam >= ranges[i].first && ds[j].nam <= ranges[i].second) scanIds[i].push_back(ds[j].ma);
-        }
-        double scanMs = chrono::duration<double, milli>(Clock::now() - start).count();
-        if (binaryIds != scanIds || sink == -1) throw runtime_error("MC2 benchmark validation failed");
-        if (z) out << ',';
-        out << "{\"n\":" << n << ",\"hash\":" << hashMs << ",\"linear\":" << linearMs
-            << ",\"binary\":" << binaryMs << ",\"scan\":" << scanMs
-            << ",\"lookupQueries\":200,\"rangeQueries\":100}";
-    }
-    out << "],\"note\":\"Thoi gian do truc tiep tren may dang chay, chi la minh chung thuc nghiem.\"}";
-    return out.str();
-}
-
 string htmlFile() {
     ifstream f("web/index.html", ios::binary);
     if (!f) return "<!doctype html><meta charset=utf-8><h1>Khong tim thay web/index.html</h1>";
@@ -400,8 +339,6 @@ void handle(Socket client, ThuVien& tv, NganXepMa& views, const string& dataFile
         }
         out << "]}";
         body = out.str();
-    } else if (r.method == "GET" && r.path == "/api/benchmark") {
-        body = benchmarkData();
     } else if (r.method == "POST" && r.path == "/api/view") {
         int id = getInt(r.form, "id");
         if (!tv.tim(id)) { code = 404; body = jsonMessage(false, "Không tìm thấy tài liệu"); }

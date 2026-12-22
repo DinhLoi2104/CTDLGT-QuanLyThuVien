@@ -23,7 +23,7 @@ AMD Ryzen 5 5600H, Zig 0.13.0 C++17 -O2, đồng hồ steady_clock. Mỗi lần 
 
 Ở 100.000 bản, 300 truy vấn khoảng nhanh hơn khoảng 17,4 lần so với quét. Khi n tăng 10 lần, số kết quả trung bình của mỗi khoảng cũng tăng gần 10 lần vì miền năm giữ nguyên. Do đó thời gian MC2 tăng dù tìm biên chỉ mất O(log n). MC1 có lợi thế do mã nguyên liên tiếp phân bố thuận lợi. Không suy rộng con số này cho trường hợp va chạm cực đoan. Thời gian rất nhỏ nhạy với bộ nhớ đệm và tải máy. Các phép đo loại trừ giao diện, mạng và ghi CSV.
 
-Web đo riêng 200 mã và 100 khoảng, có cách sinh dữ liệu khác, kiểm tra hai kết quả trước khi trả. Mỗi lần yêu cầu chạy lại phép đo. Hai quy mô mặc định cách nhau 10 lần theo đề. Chưa có bằng chứng xác nhận riêng của giảng viên về quy mô.
+KiemTra.bat chạy phép đo độc lập với giao diện Web. Hai quy mô mặc định cách nhau 10 lần theo đề. Chưa có bằng chứng xác nhận riêng của giảng viên về quy mô.
 
 ## Nhật ký xử lý lỗi và kiểm chứng AI
 
@@ -34,7 +34,7 @@ Web đo riêng 200 mã và 100 khoảng, có cách sinh dữ liệu khác, kiể
 | KiemTra.bat cũ không tìm thấy trình biên dịch do dò đường dẫn VS cố định. Clang hiểu bind thành std::bind. | Tìm Zig cục bộ, g++ hoặc MSVC. Gọi ::bind. | Biên dịch ba chương trình, chạy bộ test và API. |
 | Đặc tả cũ ghi 16 lượt. Thử 17 lượt trước khi sửa vẫn trả 17 vì 16 chỉ là sức chứa ban đầu. | Giữ 16 lượt mới nhất, loại mã bị xóa để không trỏ nhầm khi tái dùng mã. | Test 33–35 và thử qua API với 18 bản. |
 | Sự kiện CSV cũ chỉ có 7 cột dưới tiêu đề 8 cột. | Ghi đủ 8 cột, tiếp tục nhận dòng sự kiện cũ. | Test 36–38 và khởi động lại. |
-| Bấm đo lại vẫn nhận chuỗi JSON lưu lần đầu. | Bỏ biến tĩnh lưu kết quả. | Kiểm tra mã benchmarkData và hai lượt gọi API. |
+| Phiên bản cũ lưu kết quả đo trên Web. | Chuyển phần trình bày hiệu năng sang bộ kiểm tra console. | Kiểm tra Web còn bốn mục, API đo cũ trả 404 và bộ test vẫn đo cả hai quy mô. |
 | Khi ghi lỗi, bộ nhớ trước đây giữ thay đổi dù API báo thất bại. | Nạp lại file đã lưu khi ghi thất bại. | Chặn tạo file tạm, thử mượn, kiểm tra HTTP 500 và trạng thái chưa mượn. |
 
 **Ca AI-audit đề xuất cho nhóm.** Codex đề xuất dùng Heap cho Top 5. Giả định dễ sai là mỗi lần mở báo cáo chỉ tốn chi phí lấy năm phần tử. Đọc đường gọi dashboard → top5 → dung cho thấy trước đó còn duyệt kho và dựng Heap. Phiên bản đầu thêm từng bản, có thể O(n log n). Bản sửa vun từ dưới lên, O(n), sau đó lấy tối đa năm phần tử. Kiểm tra tự động 25–30 xác nhận kết quả; chưa đo riêng tốc độ Heap. Nhóm cần tự chạy, đối chiếu và ghi nhận điều đã xác nhận hoặc sửa trước khi ký nhận.

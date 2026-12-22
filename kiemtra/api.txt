@@ -1,6 +1,6 @@
 PASS CRUD, duplicate, history limit, pop and delete
 PASS exact lookup, year update, boundaries, pagination
 PASS FIFO, cancellation, invalid return, top five
-PASS benchmark twice
+PASS four navigation tabs and retired benchmark endpoint
 PASS rollback on failed write
 PASS restart, CSV history, waiting list and session reset

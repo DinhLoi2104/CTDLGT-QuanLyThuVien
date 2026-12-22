@@ -18,7 +18,6 @@ Mặc định dùng `http://127.0.0.1:8765`.
 | POST | `/api/view` | Đưa mã tài liệu vào Stack lịch sử xem |
 | GET | `/api/recent` | Tối đa 16 lượt gần nhất, mới trước |
 | POST | `/api/recent/pop` | Lấy mã ở đỉnh Stack |
-| GET | `/api/benchmark` | Đo MC1 và MC2 ở 10.000 và 100.000 bản ghi |
 
 Các API nhận dữ liệu biểu mẫu dạng `application/x-www-form-urlencoded` và trả JSON UTF-8. Không cần cài thư viện web hoặc JSON bên ngoài.
 

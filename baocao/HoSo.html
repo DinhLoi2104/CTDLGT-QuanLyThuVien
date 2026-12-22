@@ -191,7 +191,7 @@ Console main.cpp ─────────────────────
 <tbody>
 <tr>
 <td>Presentation</td>
-<td>Nhập, kiểm tra biểu mẫu, gọi API và hiển thị. server.cpp đọc HTTP, gọi lõi, phân trang, định dạng JSON và chạy phép đo minh họa.</td>
+<td>Nhập, kiểm tra biểu mẫu, gọi API và hiển thị. server.cpp đọc HTTP, gọi lõi, phân trang, định dạng JSON.</td>
 </tr>
 <tr>
 <td>DSA Core</td>
@@ -267,7 +267,7 @@ Console main.cpp ─────────────────────
 </tbody>
 </table>
 <p>Ở 100.000 bản, 300 truy vấn khoảng nhanh hơn khoảng 17,4 lần so với quét. Khi n tăng 10 lần, số kết quả trung bình của mỗi khoảng cũng tăng gần 10 lần vì miền năm giữ nguyên. Do đó thời gian MC2 tăng dù tìm biên chỉ mất O(log n). MC1 có lợi thế do mã nguyên liên tiếp phân bố thuận lợi. Không suy rộng con số này cho trường hợp va chạm cực đoan. Thời gian rất nhỏ nhạy với bộ nhớ đệm và tải máy. Các phép đo loại trừ giao diện, mạng và ghi CSV.</p>
-<p>Web đo riêng 200 mã và 100 khoảng, có cách sinh dữ liệu khác, kiểm tra hai kết quả trước khi trả. Mỗi lần yêu cầu chạy lại phép đo. Hai quy mô mặc định cách nhau 10 lần theo đề. Chưa có bằng chứng xác nhận riêng của giảng viên về quy mô.</p>
+<p>KiemTra.bat chạy phép đo độc lập với giao diện Web. Hai quy mô mặc định cách nhau 10 lần theo đề. Chưa có bằng chứng xác nhận riêng của giảng viên về quy mô.</p>
 <h2>Nhật ký xử lý lỗi và kiểm chứng AI</h2>
 <p>Đây là ghi nhận kỹ thuật từ phiên làm việc với Codex. Mỗi thành viên cần ghi kiểm chứng cá nhân thực tế.</p>
 <table>
@@ -295,9 +295,9 @@ Console main.cpp ─────────────────────
 <td>Test 36–38 và khởi động lại.</td>
 </tr>
 <tr>
-<td>Bấm đo lại vẫn nhận chuỗi JSON lưu lần đầu.</td>
-<td>Bỏ biến tĩnh lưu kết quả.</td>
-<td>Kiểm tra mã benchmarkData và hai lượt gọi API.</td>
+<td>Phiên bản cũ lưu kết quả đo trên Web.</td>
+<td>Chuyển phần trình bày hiệu năng sang bộ kiểm tra console.</td>
+<td>Kiểm tra Web còn bốn mục, API đo cũ trả 404 và bộ test vẫn đo cả hai quy mô.</td>
 </tr>
 <tr>
 <td>Khi ghi lỗi, bộ nhớ trước đây giữ thay đổi dù API báo thất bại.</td>
@@ -308,7 +308,7 @@ Console main.cpp ─────────────────────
 </table>
 <p><strong>Ca AI-audit đề xuất cho nhóm.</strong> Codex đề xuất dùng Heap cho Top 5. Giả định dễ sai là mỗi lần mở báo cáo chỉ tốn chi phí lấy năm phần tử. Đọc đường gọi dashboard → top5 → dung cho thấy trước đó còn duyệt kho và dựng Heap. Phiên bản đầu thêm từng bản, có thể O(n log n). Bản sửa vun từ dưới lên, O(n), sau đó lấy tối đa năm phần tử. Kiểm tra tự động 25–30 xác nhận kết quả; chưa đo riêng tốc độ Heap. Nhóm cần tự chạy, đối chiếu và ghi nhận điều đã xác nhận hoặc sửa trước khi ký nhận.</p></section><section id="BAN_GIAO"><h1>D8–D9 · Kịch bản và kiểm tra bàn giao</h1>
 <h2>Demo nhóm trong 3 phút</h2>
-<p>Chạy Demo.bat từ bản giải nén. Mỗi lần bắt đầu có 8 bản trống giao dịch. Dữ liệu thử được cách ly với kho thật. Trước buổi trình bày, có thể mở Phòng thí nghiệm DSA để chạy thử trên máy.</p>
+<p>Chạy Demo.bat từ bản giải nén. Mỗi lần bắt đầu có 8 bản trống giao dịch. Dữ liệu thử được cách ly với kho thật. Trước buổi trình bày, chạy KiemTra.bat và giữ cửa sổ kết quả để trình bày hiệu năng.</p>
 <table>
 <thead>
 <tr>
@@ -340,7 +340,7 @@ Console main.cpp ─────────────────────
 </tr>
 <tr>
 <td>130–180 giây</td>
-<td>Phòng thí nghiệm DSA → Chạy benchmark</td>
+<td>Chuyển sang cửa sổ kết quả KiemTra.bat</td>
 <td>Đọc hai mốc, số truy vấn và đơn vị. So cùng cặp phương pháp, nêu ảnh hưởng của số kết quả.</td>
 </tr>
 </tbody>

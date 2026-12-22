@@ -49,7 +49,7 @@ Giữ bảng băm lâu dài, dựng Heap từ trạng thái hiện tại khi t�
 
 | Tầng | Trách nhiệm |
 |---|---|
-| Presentation | Nhập, kiểm tra biểu mẫu, gọi API và hiển thị. server.cpp đọc HTTP, gọi lõi, phân trang, định dạng JSON và chạy phép đo minh họa. |
+| Presentation | Nhập, kiểm tra biểu mẫu, gọi API và hiển thị. server.cpp đọc HTTP, gọi lõi, phân trang, định dạng JSON. |
 | DSA Core | thuvien.h thực hiện MC1, MC2 và YC1. truyvan.h thực hiện YC2, lọc, sắp xếp và lịch sử xem. |
 | Persistence | luutru.h đọc vào đối tượng tạm rồi thay thế khi hợp lệ. Ghi ra file tạm trước khi đổi tên. Không giải quyết truy vấn nghiệp vụ. |
 

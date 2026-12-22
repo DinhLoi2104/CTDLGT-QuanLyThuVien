@@ -22,7 +22,10 @@ def server(folder):
                 raise RuntimeError("Máy chủ dừng sớm")
             try:
                 with urlopen(url, timeout=2) as response:
-                    assert b"Maison Library" in response.read()
+                    html = response.read()
+                    assert b"Maison Library" in html
+                    assert html.count(b'data-page="') == 4
+                    assert b'page-dsa' not in html and b'runBenchmark' not in html
                 break
             except OSError:
                 time.sleep(.1)
@@ -75,9 +78,8 @@ with tempfile.TemporaryDirectory() as temp:
         assert api("return","POST",id=1,card=10)["ok"]
         assert api("dashboard")["popular"][0]["waiting"]==1
         print("PASS FIFO, cancellation, invalid return, top five")
-        for _ in range(2):
-            assert [r["n"] for r in api("benchmark")["results"]]==[10000,100000]
-        print("PASS benchmark twice")
+        assert not api("benchmark",status=404)["ok"]
+        print("PASS four navigation tabs and retired benchmark endpoint")
         (folder/"data"/"sach.csv.tmp").mkdir()
         assert not api("borrow","POST",500,id=2,card=88)["ok"]
         assert api("book?id=2")["available"]
