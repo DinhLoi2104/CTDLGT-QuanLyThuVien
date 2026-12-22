@@ -462,10 +462,17 @@ int main(int argc, char** argv) {
         return 1;
     }
 #endif
-    const string dataFile = "sach.csv";
+    // File BAT chạy từ thư mục gốc. Mở trực tiếp EXE từ bin cũng dùng cùng kho.
+    if (!fs::is_directory("data") && fs::is_directory("../data") && fs::is_directory("../web"))
+        fs::current_path("..");
+    if (!fs::is_directory("data")) {
+        cerr << "Khong tim thay thu muc data. Hay chay tu thu muc ThuVien.\n";
+        return 1;
+    }
+    const string dataFile = "data/sach.csv";
     ThuVien tv;
     if (fs::exists(dataFile) && !nap(tv, dataFile)) {
-        cerr << "Không đọc được sach.csv. Hãy kiểm tra định dạng.\n";
+        cerr << "Không đọc được data/sach.csv. Hãy kiểm tra định dạng.\n";
 #ifdef _WIN32
         WSACleanup();
 #endif

@@ -2,7 +2,7 @@
 
 ## Kết quả
 
-Chạy KiemTra.bat hoặc KiemTra.exe. Cả [lần 1](kiemtra/lan1.txt), [lần 2](kiemtra/lan2.txt) và [lần 3](kiemtra/lan3.txt) đều đạt 42/42. Chạy thêm python kiemtra/api.py sau khi biên dịch MaisonWeb.exe. [Sáu nhóm kiểm tra API](kiemtra/api.txt) đều đạt trên dữ liệu tạm.
+Chạy KiemTra.bat hoặc bin/KiemTra.exe. Cả [lần 1](../kiemtra/lan1.txt), [lần 2](../kiemtra/lan2.txt) và [lần 3](../kiemtra/lan3.txt) đều đạt 42/42. Chạy thêm python kiemtra/api.py sau khi biên dịch bin/MaisonWeb.exe. [Sáu nhóm kiểm tra API](../kiemtra/api.txt) đều đạt trên dữ liệu tạm.
 
 | Phạm vi | Bằng chứng |
 |---|---|

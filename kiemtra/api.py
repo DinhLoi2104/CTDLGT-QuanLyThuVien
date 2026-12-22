@@ -14,7 +14,7 @@ url = f"http://127.0.0.1:{port}/"
 
 @contextmanager
 def server(folder):
-    process = subprocess.Popen([str(root/"MaisonWeb.exe"),str(port)],cwd=folder,
+    process = subprocess.Popen([str(root/"bin"/"MaisonWeb.exe"),str(port)],cwd=folder,
                                stdout=subprocess.DEVNULL)
     try:
         for _ in range(50):
@@ -46,6 +46,7 @@ def api(path, method="GET", status=200, **fields):
 
 with tempfile.TemporaryDirectory() as temp:
     folder = Path(temp)
+    (folder/"data").mkdir()
     shutil.copytree(root/"web", folder/"web")
     with server(folder):
         assert api("dashboard")["total"] == 0
@@ -77,7 +78,7 @@ with tempfile.TemporaryDirectory() as temp:
         for _ in range(2):
             assert [r["n"] for r in api("benchmark")["results"]]==[10000,100000]
         print("PASS benchmark twice")
-        (folder/"sach.csv.tmp").mkdir()
+        (folder/"data"/"sach.csv.tmp").mkdir()
         assert not api("borrow","POST",500,id=2,card=88)["ok"]
         assert api("book?id=2")["available"]
         print("PASS rollback on failed write")

@@ -1,5 +1,5 @@
-#include "../luutru.h"
-#include "../truyvan.h"
+#include "../src/luutru.h"
+#include "../src/truyvan.h"
 #include <iostream>
 #include <chrono>
 #include <random>

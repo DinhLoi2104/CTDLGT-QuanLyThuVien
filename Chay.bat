@@ -2,10 +2,10 @@
 setlocal
 cd /d "%~dp0"
 chcp 65001 >nul
-call BienDich.bat "main.cpp" "ThuVien.exe"
+call BienDich.bat "src/main.cpp" "ThuVien.exe"
 if errorlevel 1 goto failed
 
-.\ThuVien.exe
+.\bin\ThuVien.exe
 set "result=%errorlevel%"
 pause
 exit /b %result%

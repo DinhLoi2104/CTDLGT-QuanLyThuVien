@@ -5,7 +5,7 @@ chcp 65001 >nul
 call BienDich.bat "kiemtra/test.cpp" "KiemTra.exe"
 if errorlevel 1 goto failed
 
-.\KiemTra.exe
+.\bin\KiemTra.exe
 set "result=%errorlevel%"
 pause
 exit /b %result%
