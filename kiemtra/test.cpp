@@ -1,4 +1,5 @@
 #include "../luutru.h"
+#include "../truyvan.h"
 #include <iostream>
 #include <chrono>
 #include <random>
@@ -53,6 +54,48 @@ void test() {
     for (int i = 100; i < 1100; i++) if (!t.tim(i) || t.tim(i)->ma != i) dung = false;
     check(dung && t.tim(1) && t.tim(35), "Mở rộng bảng băm");
     check(t.xoa(1) && !t.tim(1) && t.khoang(2024,2024).empty(), "Xóa khỏi cả hai chỉ mục");
+}
+
+void testBoSung() {
+    ThuVien t;
+    for(int id=1;id<=7;id++) t.them(id,"Sach "+to_string(8-id),"A",2020);
+    check(top5(t).empty(), "Chưa có lượt mượn thì Top 5 rỗng");
+    for(int i=1;i<=6;i++) t.muon(i,100+i);
+    auto a = top5(t);
+    check(a.size()==5 && a[0]->ma==1 && a[4]->ma==5, "Top 5 giới hạn, hòa thì mã nhỏ trước");
+    t.tra(6,106);
+    t.muon(6,206);
+    check(top5(t)[0]->ma==6,"Cùng số chờ, ưu tiên nhiều lượt mượn");
+    t.datCho(4,200);
+    check(top5(t)[0]->ma==4,"Ưu tiên số chờ trước lượt mượn");
+    t.huyCho(4,200);
+    check(top5(t)[0]->ma==6,"Cập nhật thứ hạng sau hủy");
+    t.datCho(2,201);
+    t.tra(2,102);
+    check(t.tim(2)->nguoiMuon==201 && top5(t)[0]->ma==2,"Chuyển lượt và tính lại hạng");
+    check(locSach(t,1,9999,"","available","year").size()==1 &&
+          locSach(t,1,9999,"abc","","year").empty(),"Lọc trạng thái và kết quả trống");
+    check(locSach(t,2020,2020,"SaCH","","title").at(0)->ma==7 &&
+          locSach(t,2020,2020,"","","loans").at(0)->ma==2,"Merge Sort theo tên và theo lượt");
+    NganXepMa stack;
+    int x;
+    check(!stack.pop(x),"Pop ngăn xếp trống");
+    for(int i=1;i<=17;i++) stack.push(i);
+    check(stack.size()==16 && stack.fromTop(15)==2 && stack.pop(x) && x==17,"Giữ đúng 16 lượt gần nhất và LIFO");
+    stack.push(3);
+    stack.xoa(3);
+    check(stack.size()==14 && stack.fromTop(0)==16,"Loại tất cả lượt xem của mã bị xóa");
+    fs::path p=fs::temp_directory_path()/("tv_v2_"+to_string(steady_clock::now().time_since_epoch().count())+".csv");
+    check(luu(t,p.string()),"Ghi CSV mới");
+    ifstream in(p);
+    string line;
+    bool ok=true;
+    while(getline(in,line)) if(count(line.begin(),line.end(),';')!=7) ok=false;
+    in.close();
+    check(ok,"Mọi dòng có 8 cột");
+    ofstream(p)<<tieuDe<<"\n;;;;;;Giao dich cu\n";
+    check(nap(t,p.string()) && t.ganDay().front()=="Giao dich cu","Đọc lịch sử 7 cột từ bản cũ");
+    fs::remove(p);
 }
 
 template<class F>
@@ -110,6 +153,7 @@ void doHieuNang(int n) {
 int main() {
     try {
         test();
+        testBoSung();
         doHieuNang(10000);
         doHieuNang(100000);
         cout << "Tổng: " << tong << " kiểm tra đạt.\n";

@@ -3,3 +3,7 @@
 *.pdb
 *.ilk
 *.tmp
+
+*.lib
+*.o
+*.exe.*

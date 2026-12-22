@@ -198,7 +198,7 @@ public:
 
     bool muon(int ma, int the) {
         Sach* s = bang.tim(ma);
-        if (!s || the <= 0 || s->nguoiMuon) return false;
+        if (!s || the <= 0 || s->nguoiMuon || s->luotMuon == 2147483647) return false;
         s->nguoiMuon = the;
         s->luotMuon++;
         ghi("Mượn", *s, the);
@@ -228,6 +228,7 @@ public:
     bool tra(int ma, int the) {
         Sach* s = bang.tim(ma);
         if (!s || the <= 0 || s->nguoiMuon != the) return false;
+        if (!s->cho.empty() && s->luotMuon == 2147483647) return false;
         s->nguoiMuon = 0;
         ghi("Trả", *s, the);
         if (!s->cho.empty()) {

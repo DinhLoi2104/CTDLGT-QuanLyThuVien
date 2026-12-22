@@ -28,7 +28,7 @@ inline bool nap(ThuVien& tv, const string& file) {
         if (!dong.empty() && dong.back() == '\r') dong.pop_back();
         if (dong.empty()) continue;
         if (dong.substr(0, 6) == ";;;;;;") {
-            if (!moi.napSuKien(dong.substr(6))) return false;
+            if (!moi.napSuKien(dong.substr(dong.substr(0, 7) == ";;;;;;;" ? 7 : 6))) return false;
             continue;
         }
         istringstream in(dong);
@@ -65,15 +65,10 @@ inline bool luu(const ThuVien& tv, const string& file) {
         for (int the : s.cho) f << the << ' ';
         f << ";\n";
     }
-    for (const string& t : tv.ganDay()) f << ";;;;;;" << t << '\n';
+    for (const string& t : tv.ganDay()) f << ";;;;;;;" << t << '\n';
     f.close();
     if (!f) return false;
     error_code loi;
     fs::rename(tam, file, loi);
-    if (loi) {
-        fs::remove(file, loi);
-        loi.clear();
-        fs::rename(tam, file, loi);
-    }
     return !loi;
 }
