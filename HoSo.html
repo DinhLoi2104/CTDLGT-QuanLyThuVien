@@ -1,0 +1,440 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Maison Library · Hồ sơ đồ án DASA230179</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;color:#192f43;background:#f6f4ed;font:16px/1.55 system-ui}main{max-width:1180px;margin:auto;padding:2vw}header{background:#122638;color:white;padding:30px;border-radius:12px}header b{font:38px Georgia}nav{display:flex;gap:16px;flex-wrap:wrap;margin-top:16px}nav a{color:#f2d491}a{color:#136054}h1,h2{font-family:Georgia;line-height:1.2}h1{font-size:30px}h2{margin-top:32px}section{background:white;padding:3%;margin:24px auto;border-radius:12px;overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{vertical-align:top;border:1px solid #dbe3e5;padding:9px}th{background:#153047;color:white;text-align:left}tr:nth-child(even){background:#f3f8f6}pre{overflow:auto} @media print{body{background:white;font-size:10pt}main,section{margin:0;padding:0;overflow:visible}header{padding:0;color:black}nav{display:none}section+section{break-before:page}th,td{font-size:8pt;color:black;padding:4px}tr{break-inside:avoid}h1,h2{break-after:avoid}@page{size:A4 landscape;margin:14mm}}</style>
+<main><header><b>Maison Library</b><div>DASA230179 · Hệ thống quản lý mượn trả tài liệu</div>
+<nav><a href="#BAO_CAO">Yêu cầu</a><a href="#THIET_KE">Thiết kế</a><a href="#KIEM_THU">Kiểm thử</a><a href="#BAN_GIAO">Demo và bàn giao</a><a href="#CA_NHAN">Phiếu cá nhân</a></nav></header><section id="BAO_CAO"><h1>Maison Library · D2 — Yêu cầu và bài toán</h1>
+<p><strong>DASA230179 · Quản lý mượn trả tài liệu · Nhóm hai thành viên được duyệt</strong></p>
+<p>Một thủ thư quản lý các bản sách vật lý trên một máy. Mỗi bản có mã riêng, kể cả khi trùng tên. Khi phục vụ tại quầy, thủ thư cần xác định đúng bản, ai đang giữ và ai được nhận kế tiếp. Khi cân nhắc bổ sung tài liệu, thủ thư muốn thấy những bản có nhiều người chờ nhất.</p>
+<h2>Phạm vi và ràng buộc</h2>
+<p>Mã sách và mã thẻ là số nguyên dương đến 2.147.483.647. Mã sách duy nhất trong kho. Năm từ 1 đến 9999. Tên và tác giả phải có nội dung, không chứa dấu chấm phẩy, nháy kép hay xuống dòng. Một bản chỉ có một người mượn tại một thời điểm. Không xóa bản đang cho mượn hoặc có người chờ. Thủ thư có thể sửa thông tin và năm, mã giữ nguyên.</p>
+<table>
+<thead>
+<tr>
+<th>Mã</th>
+<th>Tác vụ, đầu vào</th>
+<th>Kết quả và trường hợp biên</th>
+<th>Lý do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MC1</td>
+<td>Nhập chính xác mã bản tại Mượn &amp; trả</td>
+<td>Trả một bản với trạng thái hiện tại hoặc báo không có. Mã 10 không khớp 101.</td>
+<td>Tránh giao nhầm khi nhiều bản cùng tên.</td>
+</tr>
+<tr>
+<td>MC2</td>
+<td>Nhập khoảng năm đóng [a,b] tại Kho tài liệu</td>
+<td>Tăng theo năm rồi mã. Cho phép a=b. Khoảng rỗng trả 0 dòng, đảo cận báo lỗi.</td>
+<td>Lập danh sách rà soát theo đợt xuất bản, cần đủ mọi bản trong khoảng.</td>
+</tr>
+<tr>
+<td>YC1</td>
+<td>Mượn, đặt chỗ, hủy chờ hoặc trả bằng cặp mã bản và thẻ</td>
+<td>Cấm mượn kép, tự đặt cho bản mình đang giữ, chờ trùng hoặc trả sai thẻ. Trả đúng chuyển ngay cho thẻ đăng ký sớm nhất còn chờ. Nếu hàng trống thì bản có sẵn.</td>
+<td>Người đăng ký trước không mất lượt khi có người hủy.</td>
+</tr>
+<tr>
+<td>YC2</td>
+<td>Mở Tổng quan sau các giao dịch</td>
+<td>Tối đa 5 bản từng được mượn hoặc đang có người chờ. Nhiều người chờ trước, sau đó nhiều lượt mượn, sau cùng mã nhỏ. Không có giao dịch thì hiện trạng thái trống.</td>
+<td>Chỉ ra nhu cầu chưa được đáp ứng để cân nhắc mua thêm. Xếp hạng từng bản, chưa gộp các bản cùng tên.</td>
+</tr>
+</tbody>
+</table>
+<p>YC1 điều phối quyền nhận sách. YC2 kết hợp hai đại lượng thay đổi theo giao dịch. Khác với danh sách năm của MC2, báo cáo không nhận cận năm và chỉ lấy tối đa năm ứng viên. Một lượt chuyển tự động ghi hai sự kiện trả và mượn, tăng lượt mượn đúng một lần. Hủy chờ không làm giảm số lượt đã mượn.</p>
+<p><strong>Giả định thiết kế.</strong> Thủ thư tra mã thường xuyên, cập nhật danh mục ít hơn và chấp nhận tính lại thứ hạng khi tải bảng tổng quan. Đây là giả định nghiệp vụ cần nhóm xác nhận. Giao diện cũng tự tải lại tổng quan sau một số thao tác. Lịch sử 5 giao dịch, 16 lượt xem trong phiên và tìm chuỗi là tiện ích hỗ trợ. Dữ liệu cục bộ, không có phân quyền, tiền phạt hay nhiều người ghi đồng thời.</p>
+<p><a href="#THIET_KE">Thiết kế</a> · <a href="#KIEM_THU">Kiểm thử</a> · <a href="#BAN_GIAO">Bàn giao</a> · <a href="https://challenge.kmin.edu.vn/#ch00/group-project-requirement-final-v2">Đề chính thức</a></p></section><section id="THIET_KE"><h1>D3 · Thiết kế và biện minh lựa chọn</h1>
+<p>Căn cứ <a href="#BAO_CAO">bốn yêu cầu D2</a> và Chương 16. Báo cáo này tái phân tích phần mềm đã được bàn giao, có hỗ trợ của Codex. Phần lập luận riêng của từng người cần được chính người đó bổ sung.</p>
+<h2>1. Câu hỏi quyết định trước khi chọn</h2>
+<table>
+<thead>
+<tr>
+<th>Yêu cầu</th>
+<th>Q1 · Thứ tự</th>
+<th>Q2 · Khóa và thao tác chính</th>
+<th>Q3 · Chịu được trường hợp xấu nhất?</th>
+<th>Q4 · Điều kiện thực tế</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MC1</td>
+<td>Không cần thứ tự</td>
+<td>Mã nguyên duy nhất, tra nhiều ở quầy</td>
+<td>Có thể chịu một lần tra tuyến tính, không có hạn thời gian cứng</td>
+<td>Chấp nhận giữ thêm chỉ mục trong RAM</td>
+</tr>
+<tr>
+<td>MC2</td>
+<td>Tăng theo năm rồi mã</td>
+<td>Rà soát theo năm, đọc nhiều hơn thay đổi danh mục</td>
+<td>Chịu được dời n bản khi cập nhật, muốn đọc liên tiếp k kết quả</td>
+<td>Ít thay đổi năm, ưu tiên cài đặt gọn</td>
+</tr>
+<tr>
+<td>YC1</td>
+<td>Phục vụ người đăng ký sớm nhất</td>
+<td>Hàng riêng từng mã, thêm cuối, lấy đầu, đôi lúc hủy giữa</td>
+<td>Chấp nhận quét q thẻ để tìm trùng hoặc hủy</td>
+<td>Giả định mỗi hàng ngắn, cần dễ kiểm tra thứ tự</td>
+</tr>
+<tr>
+<td>YC2</td>
+<td>Chỉ cần tối đa năm vị trí đầu</td>
+<td>Khóa gồm số chờ, lượt mượn, mã. Thay đổi khi giao dịch</td>
+<td>Chấp nhận duyệt kho mỗi lần làm mới</td>
+<td>Cùng lúc chỉ có một thủ thư. Tránh duy trì thêm trạng thái qua từng giao dịch</td>
+</tr>
+</tbody>
+</table>
+<h2>2. Bảy tiêu chí của các phương án</h2>
+<p>Chi phí tiệm cận cho m phần tử, k kết quả. Cột vị trí là truy cập theo thứ hạng hoặc chỉ số của dãy, không phải vị trí vật lý bất kỳ. Khóa và so sánh có chi phí hằng số. Các cận truy vấn giả định đúng khóa sắp thứ tự.</p>
+<table>
+<thead>
+<tr>
+<th>Phương án</th>
+<th>Tìm khóa</th>
+<th>Vị trí</th>
+<th>Chèn / xóa</th>
+<th>Duyệt có thứ tự</th>
+<th>Khoảng / lân cận</th>
+<th>Cực trị</th>
+<th>Trung bình và xấu nhất</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mảng động chưa sắp</td>
+<td>O(m)</td>
+<td>O(1)</td>
+<td>Cuối O(1) khấu hao, giữa O(m)</td>
+<td>Sắp trước O(m log m)</td>
+<td>Quét O(m), chưa sắp kết quả</td>
+<td>O(m)</td>
+<td>Nối cuối có thể O(m) khi cấp lại</td>
+</tr>
+<tr>
+<td>Mảng đã sắp</td>
+<td>O(log m)</td>
+<td>O(1)</td>
+<td>O(m)</td>
+<td>O(m)</td>
+<td>O(log m+k)</td>
+<td>O(1)</td>
+<td>Tìm biên luôn O(log m), dịch chuyển có thể O(m)</td>
+</tr>
+<tr>
+<td>Bảng băm nối chuỗi</td>
+<td>O(1) kỳ vọng</td>
+<td>Không hỗ trợ</td>
+<td>O(1) kỳ vọng khấu hao</td>
+<td>Gom rồi sắp O(m log m)</td>
+<td>Quét O(m) khi số ô cùng bậc m</td>
+<td>O(m)</td>
+<td>Va chạm xấu O(m), mở rộng O(m)</td>
+</tr>
+<tr>
+<td>Cây tìm kiếm cân bằng</td>
+<td>O(log m)</td>
+<td>O(m) nếu không lưu kích thước cây con</td>
+<td>O(log m)</td>
+<td>O(m)</td>
+<td>O(log m+k)</td>
+<td>O(log m)</td>
+<td>Đảm bảo O(log m) nếu giữ cân bằng</td>
+</tr>
+<tr>
+<td>Deque theo lượt</td>
+<td>O(m)</td>
+<td>O(1) với std::deque</td>
+<td>Hai đầu O(1), giữa O(m)</td>
+<td>Theo lượt O(m)</td>
+<td>Theo khóa cần quét O(m)</td>
+<td>Hai đầu O(1), lớn nhất theo khóa O(m)</td>
+<td>Dò trùng và hủy có thể O(m)</td>
+</tr>
+<tr>
+<td>Max-Heap</td>
+<td>O(m) với khóa tùy ý</td>
+<td>Không có thứ hạng trực tiếp</td>
+<td>Thêm hoặc lấy đỉnh O(log m) khi đủ chỗ</td>
+<td>Rút hết O(m log m)</td>
+<td>Quét O(m)</td>
+<td>Xem lớn nhất O(1)</td>
+<td>Vun xuống tối đa O(log m), dựng cả khối O(m)</td>
+</tr>
+</tbody>
+</table>
+<h2>3. Quyết định và phương án bị loại</h2>
+<p><strong>MC1.</strong> BangBam tự cài đặt dùng mã chia dư số ô, nối chuỗi bằng Sach::tiep. Ban đầu 17 ô. Khi đầy, số ô tăng thành 2m+1 và mọi khóa được phân phối lại. Duyệt đúng một chuỗi vì mọi mã cùng số dư nằm chung ô. So mã đầy đủ để phân biệt va chạm. Mảng theo năm không thể tìm nhị phân theo mã độc lập. Cây theo mã phù hợp hơn nếu cần bảo đảm cận xấu hoặc nguồn mã có phân bố bất lợi.</p>
+<p><strong>MC2.</strong> MangNam sở hữu các bản qua unique_ptr. Khi nạp, nối cuối rồi Merge Sort O(n log n), bộ nhớ phụ O(n). Khi thêm hoặc sửa, dịch con trỏ giữ thứ tự (năm, mã). dauNam duy trì đoạn [l,r) với mọi phần tử trước l có năm nhỏ hơn cận và từ r trở đi không nhỏ hơn cận. Khi l=r tìm được đầu đoạn, duyệt tới lúc vượt cận trên. Tổng O(log n+k), bộ nhớ kết quả O(k). Bảng băm theo năm không tự sắp theo mã. Nếu danh mục cập nhật dày, cân nhắc cây cân bằng theo cặp khóa để hạ chi phí cập nhật. Ghi toàn bộ CSV vẫn có chi phí riêng.</p>
+<p><strong>YC1.</strong> Dùng std::deque theo từng bản. Thêm cuối và lấy đầu O(1). Kiểm tra thẻ trùng và hủy bất kỳ O(q). Bỏ thẻ giữa không đổi thứ tự các thẻ còn lại. Một ngăn xếp sẽ phục vụ người mới trước. Nếu q lớn và hủy liên tục, cân nhắc danh sách đôi kèm chỉ mục thẻ. Không tính deque thư viện vào số cấu trúc tự viết.</p>
+<p><strong>YC2.</strong> HangUuTien tự cài đặt Max-Heap trên vùng chứa vector. Chỉ nhận sách có lượt mượn hoặc người chờ. Nút cha thắng hoặc hòa hai con theo cùng một bộ so sánh. Vun từ nút cha cuối về gốc đảm bảo hai cây con đã hợp lệ trước khi sửa cha. Rút gốc, thay bằng phần tử cuối và vun xuống. Dựng O(n) do đa số nút gần lá, rút tối đa 5 lần O(5 log n), bộ nhớ tạm O(n). Sắp toàn bộ theo mức quan tâm tốn O(n log n) dù chỉ cần năm bản. Nếu bộ nhớ chật, Heap giới hạn năm ứng viên sẽ tiết kiệm hơn. Nếu giao diện cần truy vấn liên tục, xem xét duy trì chỉ mục ưu tiên thay vì dựng lại.</p>
+<h2>4. Xung đột MC1 và YC2</h2>
+<p>Khi nhiều bản cùng tên, thủ thư phải tìm đúng bản theo mã. Lúc xét bổ sung sách, mã nhỏ nhất chưa chắc có nhiều người chờ. Bảng băm theo mã tra nhanh nhưng phải duyệt để biết bản đứng đầu. Heap cho cực đại ngay tại gốc nhưng có thể phải xem hết các nút khi tìm mã. Một cây chỉ sắp theo một trong hai khóa cũng không hỗ trợ hiệu quả cả hai cách truy cập độc lập.</p>
+<p>Giữ bảng băm lâu dài, dựng Heap từ trạng thái hiện tại khi tạo báo cáo. Mỗi lần mượn hợp lệ tăng lượt. Đặt và hủy thay đổi số chờ. Khi trả có người đợi, giảm một người chờ và tăng một lượt. Yêu cầu kế tiếp nhìn thấy dữ liệu đã cập nhật vì máy chủ xử lý tuần tự và Heap chỉ sống trong lúc đọc. Đổi lại phải trả chi phí dựng mỗi lần tải tổng quan, kể cả sau thao tác tự làm mới. Hai chỉ mục mã và năm cùng tham chiếu một đối tượng. Sửa năm dời quyền sở hữu, địa chỉ đối tượng không đổi. Xóa phải tháo khỏi bảng băm trước khi giải phóng đối tượng.</p>
+<h2>5. Kiến trúc và chi phí toàn hệ thống</h2>
+<pre><code>Web HTML/JS → bộ chuyển HTTP trong server.cpp ┐
+Console main.cpp ────────────────────────────┴→ thuvien.h + truyvan.h
+                                                       ↕
+                                                luutru.h ↔ CSV
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Tầng</th>
+<th>Trách nhiệm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Presentation</td>
+<td>Nhập, kiểm tra biểu mẫu, gọi API và hiển thị. server.cpp đọc HTTP, gọi lõi, phân trang, định dạng JSON và chạy phép đo minh họa.</td>
+</tr>
+<tr>
+<td>DSA Core</td>
+<td>thuvien.h thực hiện MC1, MC2 và YC1. truyvan.h thực hiện YC2, lọc, sắp xếp và lịch sử xem.</td>
+</tr>
+<tr>
+<td>Persistence</td>
+<td>luutru.h đọc vào đối tượng tạm rồi thay thế khi hợp lệ. Ghi ra file tạm trước khi đổi tên. Không giải quyết truy vấn nghiệp vụ.</td>
+</tr>
+</tbody>
+</table>
+<p>Hai cấu trúc trung tâm tự viết là BangBam và HangUuTien. Vector cung cấp bộ nhớ, thuật toán băm, nối chuỗi, mở rộng, so sánh và vun do chương trình thực hiện. Các phần hỗ trợ gồm lịch sử 16 lượt theo phiên, 5 giao dịch lưu bền và Merge Sort theo tên hoặc lượt. Lọc thêm điều kiện quét k kết quả một lần, sau đó sắp r kết quả còn lại nếu cần, O(r log r) phép so sánh. Tìm chuỗi phụ thuộc độ dài văn bản, không đồng nhất với MC1.</p>
+<p>Với n bản và W thẻ đang chờ, lưu lại toàn bộ file tốn O(n+W) khi độ dài trường được chặn. MC1 trả kèm q thẻ qua Web còn cần O(q) để tạo JSON. Kết quả benchmark trong RAM không đại diện thời gian ghi ổ đĩa. Không mở hai tiến trình cùng sửa một kho. Nếu đọc lại thất bại sau lỗi ổ đĩa, dừng chương trình và kiểm tra bản sao trước khi thao tác tiếp.</p></section><section id="KIEM_THU"><h1>D5 · Kiểm thử và bằng chứng hiệu năng</h1>
+<h2>Kết quả</h2>
+<p>Chạy KiemTra.bat hoặc KiemTra.exe. Cả <a href="kiemtra/lan1.txt">lần 1</a>, <a href="kiemtra/lan2.txt">lần 2</a> và <a href="kiemtra/lan3.txt">lần 3</a> đều đạt 42/42. Chạy thêm python kiemtra/api.py sau khi biên dịch MaisonWeb.exe. <a href="kiemtra/api.txt">Sáu nhóm kiểm tra API</a> đều đạt trên dữ liệu tạm.</p>
+<table>
+<thead>
+<tr>
+<th>Phạm vi</th>
+<th>Bằng chứng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MC1</td>
+<td>Test 1–5, 8, 23–24, 39, 41 kiểm tra rỗng, va chạm, xóa giữa chuỗi, mở rộng và đối chiếu mã có/không tồn tại.</td>
+</tr>
+<tr>
+<td>MC2</td>
+<td>6–7, 15, 24, 40, 42 kiểm tra cận, cùng năm, cập nhật, thứ tự. API kiểm tra đảo cận và phân trang.</td>
+</tr>
+<tr>
+<td>YC1</td>
+<td>9–14, 16–18, 30 và kiểm tra trả sai, hủy giữa hàng, chuyển lượt, khởi động lại qua API.</td>
+</tr>
+<tr>
+<td>YC2</td>
+<td>25–30 kiểm tra rỗng, giới hạn, hòa, ưu tiên, thay đổi sau hủy và chuyển.</td>
+</tr>
+<tr>
+<td>Hỗ trợ</td>
+<td>19–22, 31–38 kiểm tra lịch sử, tải file cũ, dữ liệu lỗi, lọc và sắp xếp. API mô phỏng lỗi ghi bằng cách chặn đường dẫn file tạm.</td>
+</tr>
+</tbody>
+</table>
+<h2>Số liệu thực nghiệm trên Windows x64</h2>
+<p>AMD Ryzen 5 5600H, Zig 0.13.0 C++17 -O2, đồng hồ steady_clock. Mỗi lần chạy tạo dữ liệu trong RAM với mt19937 hạt giống 42, mã 1…n và năm 1900…2024. Mỗi cột là trung vị của ba tổng thời gian, tính bằng ms. MC1 thử 2.000 mã trong 1…2n. MC2 thử 300 khoảng gồm hai năm liên tiếp. Đối chiếu chính xác toàn bộ kết quả với quét tuần tự, gồm thứ tự. Dữ liệu thử không ghi vào kho.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Bản ghi</th>
+<th style="text-align: right;">MC1 tra mã</th>
+<th style="text-align: right;">Quét mã</th>
+<th style="text-align: right;">MC2 tìm biên và duyệt</th>
+<th style="text-align: right;">Quét khoảng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">10.000</td>
+<td style="text-align: right;">0,0209</td>
+<td style="text-align: right;">14,4496</td>
+<td style="text-align: right;">0,8299</td>
+<td style="text-align: right;">4,7643</td>
+</tr>
+<tr>
+<td style="text-align: right;">100.000</td>
+<td style="text-align: right;">0,0497</td>
+<td style="text-align: right;">366,5800</td>
+<td style="text-align: right;">6,0492</td>
+<td style="text-align: right;">105,1690</td>
+</tr>
+</tbody>
+</table>
+<p>Ở 100.000 bản, 300 truy vấn khoảng nhanh hơn khoảng 17,4 lần so với quét. Khi n tăng 10 lần, số kết quả trung bình của mỗi khoảng cũng tăng gần 10 lần vì miền năm giữ nguyên. Do đó thời gian MC2 tăng dù tìm biên chỉ mất O(log n). MC1 có lợi thế do mã nguyên liên tiếp phân bố thuận lợi. Không suy rộng con số này cho trường hợp va chạm cực đoan. Thời gian rất nhỏ nhạy với bộ nhớ đệm và tải máy. Các phép đo loại trừ giao diện, mạng và ghi CSV.</p>
+<p>Web đo riêng 200 mã và 100 khoảng, có cách sinh dữ liệu khác, kiểm tra hai kết quả trước khi trả. Mỗi lần yêu cầu chạy lại phép đo. Hai quy mô mặc định cách nhau 10 lần theo đề. Chưa có bằng chứng xác nhận riêng của giảng viên về quy mô.</p>
+<h2>Nhật ký xử lý lỗi và kiểm chứng AI</h2>
+<p>Đây là ghi nhận kỹ thuật từ phiên làm việc với Codex. Mỗi thành viên cần ghi kiểm chứng cá nhân thực tế.</p>
+<table>
+<thead>
+<tr>
+<th>Hiện tượng và nguyên nhân</th>
+<th>Điều chỉnh</th>
+<th>Kiểm chứng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>KiemTra.bat cũ không tìm thấy trình biên dịch do dò đường dẫn VS cố định. Clang hiểu bind thành std::bind.</td>
+<td>Tìm Zig cục bộ, g++ hoặc MSVC. Gọi ::bind.</td>
+<td>Biên dịch ba chương trình, chạy bộ test và API.</td>
+</tr>
+<tr>
+<td>Đặc tả cũ ghi 16 lượt. Thử 17 lượt trước khi sửa vẫn trả 17 vì 16 chỉ là sức chứa ban đầu.</td>
+<td>Giữ 16 lượt mới nhất, loại mã bị xóa để không trỏ nhầm khi tái dùng mã.</td>
+<td>Test 33–35 và thử qua API với 18 bản.</td>
+</tr>
+<tr>
+<td>Sự kiện CSV cũ chỉ có 7 cột dưới tiêu đề 8 cột.</td>
+<td>Ghi đủ 8 cột, tiếp tục nhận dòng sự kiện cũ.</td>
+<td>Test 36–38 và khởi động lại.</td>
+</tr>
+<tr>
+<td>Bấm đo lại vẫn nhận chuỗi JSON lưu lần đầu.</td>
+<td>Bỏ biến tĩnh lưu kết quả.</td>
+<td>Kiểm tra mã benchmarkData và hai lượt gọi API.</td>
+</tr>
+<tr>
+<td>Khi ghi lỗi, bộ nhớ trước đây giữ thay đổi dù API báo thất bại.</td>
+<td>Nạp lại file đã lưu khi ghi thất bại.</td>
+<td>Chặn tạo file tạm, thử mượn, kiểm tra HTTP 500 và trạng thái chưa mượn.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Ca AI-audit đề xuất cho nhóm.</strong> Codex đề xuất dùng Heap cho Top 5. Giả định dễ sai là mỗi lần mở báo cáo chỉ tốn chi phí lấy năm phần tử. Đọc đường gọi dashboard → top5 → dung cho thấy trước đó còn duyệt kho và dựng Heap. Phiên bản đầu thêm từng bản, có thể O(n log n). Bản sửa vun từ dưới lên, O(n), sau đó lấy tối đa năm phần tử. Kiểm tra tự động 25–30 xác nhận kết quả; chưa đo riêng tốc độ Heap. Nhóm cần tự chạy, đối chiếu và ghi nhận điều đã xác nhận hoặc sửa trước khi ký nhận.</p></section><section id="BAN_GIAO"><h1>D8–D9 · Kịch bản và kiểm tra bàn giao</h1>
+<h2>Demo nhóm trong 3 phút</h2>
+<p>Chạy Demo.bat từ bản giải nén. Mỗi lần bắt đầu có 8 bản trống giao dịch. Dữ liệu thử được cách ly với kho thật. Trước buổi trình bày, có thể mở Phòng thí nghiệm DSA để chạy thử trên máy.</p>
+<table>
+<thead>
+<tr>
+<th>Thời gian</th>
+<th>Thao tác</th>
+<th>Kết quả cần chỉ ra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–25 giây</td>
+<td>Mượn &amp; trả → Tra cứu nhanh → 101</td>
+<td>Dế Mèn phiêu lưu ký. Mỗi mã đại diện cho đúng một bản vật lý.</td>
+</tr>
+<tr>
+<td>25–50 giây</td>
+<td>Kho tài liệu → từ 2020 đến 2020, sắp năm</td>
+<td>101 trước 104, cả hai cùng năm.</td>
+</tr>
+<tr>
+<td>50–100 giây</td>
+<td>Mượn 101 cho thẻ 1, mượn 104 cho thẻ 2. Đặt chờ 104 cho 3 rồi 4. Mở Hàng chờ.</td>
+<td>3 đứng trước 4. Nếu còn thời gian, thử đăng ký trùng thẻ 3.</td>
+</tr>
+<tr>
+<td>100–130 giây</td>
+<td>Trả 104 bằng thẻ 2. Tra cứu lại 104 và mở Tổng quan.</td>
+<td>3 đang giữ, 4 còn chờ. Lão Hạc xếp đầu với 1 chờ, 2 lượt mượn. Mã 101 đứng sau.</td>
+</tr>
+<tr>
+<td>130–180 giây</td>
+<td>Phòng thí nghiệm DSA → Chạy benchmark</td>
+<td>Đọc hai mốc, số truy vấn và đơn vị. So cùng cặp phương pháp, nêu ảnh hưởng của số kết quả.</td>
+</tr>
+</tbody>
+</table>
+<p>Chuỗi thao tác chính đã được chạy qua API trên bản demo. Cần tập trực tiếp để kiểm tra thời gian thực tế. Dừng bằng Ctrl+C trước khi chạy phiên demo mới.</p>
+<h2>Bảo vệ cá nhân và câu hỏi nhóm</h2>
+<p>Mỗi thành viên có khoảng 2,5 phút. Chuẩn bị truy vết đoạn mình thực sự viết, giải thích một lựa chọn, chỉ ra giả định làm thay đổi lựa chọn, mô tả phần đồng đội và đối chiếu nhật ký AI. Dành thêm 2 phút cho câu hỏi chung về xung đột, phương án bị loại hoặc đổi yêu cầu. Theo đề, khi bảo vệ cá nhân chỉ dùng tài liệu đã nộp, không có AI hoặc đồng đội hỗ trợ.</p>
+<h2>Danh mục đối chiếu trước khi nộp</h2>
+<table>
+<thead>
+<tr>
+<th>Mốc theo lịch học</th>
+<th>Minh chứng</th>
+<th>Tình trạng trong gói</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ngày 5</td>
+<td>D1 của từng người, D2 chung</td>
+<td>D2 ở BAO_CAO.md. Cần lấy D1 gốc và đối chiếu D2 đã nộp.</td>
+</tr>
+<tr>
+<td>Ngày 7 và 12</td>
+<td>D4, D5, hai quy mô</td>
+<td>Mã nguồn, dữ liệu mẫu, hướng dẫn, bộ test và log. Xác nhận quy mô với thầy.</td>
+</tr>
+<tr>
+<td>Ngày 13</td>
+<td>D3</td>
+<td>THIET_KE.md là bản chung. Cần phần biện minh cá nhân có tên và nguồn đóng góp.</td>
+</tr>
+<tr>
+<td>Ngày 14–15</td>
+<td>D6, D7, D8, D9</td>
+<td>Có mẫu cá nhân, kịch bản và gói kỹ thuật. Cần hồ sơ thật, xác nhận AI-audit, đánh giá chéo bảo mật và bảo vệ trực tiếp.</td>
+</tr>
+</tbody>
+</table>
+<p>Lịch sử Git cục bộ bắt đầu tại thời điểm tiếp quản. File LICH_SU.txt và lich-su.bundle trong ZIP chỉ phản ánh những thay đổi được ghi từ đó. Dùng git clone lich-su.bundle ThuVien-LichSu để xem lại nguồn nếu cần. Bổ sung kho gốc và biên bản làm việc nếu nhóm có. Không nhập điểm đánh giá chéo bảo mật vào ZIP chung.</p></section><section id="CA_NHAN"><h1>Phiếu cá nhân · Dùng một bản cho mỗi thành viên</h1>
+<p>Đây là biểu mẫu chuẩn bị hồ sơ, chưa phải lời xác nhận của sinh viên. Điền theo sự việc thật và lưu riêng theo mã sinh viên.</p>
+<p>Họ tên … · MSSV … · Ngày … · Thành phần thực sự sở hữu … · Minh chứng mã nguồn hoặc commit …</p>
+<h2>D1 · Tối đa một trang</h2>
+<p>Đính kèm bài đọc hiểu cá nhân đã viết trước thảo luận nhóm. Đối chiếu lĩnh vực, dữ liệu, thao tác, đầu vào, đầu ra, ràng buộc và một trường hợp dễ sai. Nếu thiếu bản gốc, hỏi giảng viên cách bổ sung đúng thời điểm.</p>
+<h2>D3 và D4 · Phần cá nhân</h2>
+<table>
+<thead>
+<tr>
+<th>Nội dung</th>
+<th>Ghi nhận của thành viên</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Yêu cầu đã phân tích, ai cần, thao tác thường xuyên</td>
+<td>…</td>
+</tr>
+<tr>
+<td>Thứ tự, khóa và tần suất, cận xấu, bộ nhớ hoặc độ đơn giản</td>
+<td>…</td>
+</tr>
+<tr>
+<td>So sánh hai phương án, đánh đổi và khi nào phải đổi</td>
+<td>…</td>
+</tr>
+<tr>
+<td>Hàm đã viết hoặc sửa, test tự thực hiện và đường dẫn minh chứng</td>
+<td>…</td>
+</tr>
+</tbody>
+</table>
+<h2>D6 · Nhận xét kỹ thuật tối đa nửa trang</h2>
+<p>Người được nhận xét … · Thành phần và phiên bản … · Dữ liệu dùng thử … · Hành vi mong đợi và thực tế … · Nhận xét có bằng chứng … · Đề nghị và kết quả trao đổi …</p>
+<h2>D7 · Nhật ký AI và phản tư</h2>
+<table>
+<thead>
+<tr>
+<th>Ngày, công cụ</th>
+<th>Mục đích</th>
+<th>Phần ảnh hưởng</th>
+<th>Cách tự kiểm tra</th>
+<th>Giữ, sửa hoặc loại và lý do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+</tr>
+</tbody>
+</table>
+<p>Phạm vi hỗ trợ của Codex trong dự án gồm đọc yêu cầu, phân tích bản bàn giao, cấu hình trình biên dịch, sửa mã C++ và giao diện, tạo test, chạy benchmark, viết bản thảo hồ sơ và đóng gói. Phân biệt việc công cụ đã chạy với việc mỗi thành viên tự kiểm chứng.</p>
+<p><strong>AI-audit chung.</strong> Đối chiếu ví dụ Heap trong KIEM_THU.md với truyvan.h. Ghi tên người kiểm tra, ngày, giả định đã phát hiện, bằng chứng chạy thử, kết luận và thay đổi thực tế.</p>
+<p><strong>Phản tư riêng.</strong> Mô tả một khó khăn đã gặp, cách đầu tiên thất bại ở đâu, thay đổi nào giúp vượt qua, bằng chứng kết quả và điều sẽ làm khác ở lần sau.</p></section></main></html>

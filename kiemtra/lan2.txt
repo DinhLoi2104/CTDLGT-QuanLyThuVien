@@ -1,0 +1,49 @@
+PASS 1  Thư viện rỗng
+PASS 2  Ba mã cùng ô băm
+PASS 3  Tìm qua va chạm
+PASS 4  Từ chối mã trùng
+PASS 5  Chặn dữ liệu sai
+PASS 6  Cùng năm, tăng theo mã
+PASS 7  Hai biên và khoảng rỗng
+PASS 8  Xóa giữa chuỗi băm
+PASS 9  Thao tác sai trạng thái
+PASS 10  Mượn, chặn mượn kép và đếm lượt
+PASS 11  Ba người chờ
+PASS 12  Chặn đặt trùng
+PASS 13  Hủy giữa hàng
+PASS 14  Trả sai thẻ
+PASS 15  Sửa năm và cập nhật vị trí
+PASS 16  Ghi và đọc lại cả số lượt mượn
+PASS 17  Chuyển đúng lượt và tăng bộ đếm mượn
+PASS 18  Hết hàng chờ
+PASS 19  Giữ 5 giao dịch mới nhất
+PASS 20  Ghi đè và khôi phục lịch sử
+PASS 21  Đọc tương thích CSV phiên bản cũ
+PASS 22  CSV lỗi không thay dữ liệu đang dùng
+PASS 23  Mở rộng bảng băm
+PASS 24  Xóa khỏi cả hai chỉ mục
+PASS 25  Chưa có lượt mượn thì Top 5 rỗng
+PASS 26  Top 5 giới hạn, hòa thì mã nhỏ trước
+PASS 27  Cùng số chờ, ưu tiên nhiều lượt mượn
+PASS 28  Ưu tiên số chờ trước lượt mượn
+PASS 29  Cập nhật thứ hạng sau hủy
+PASS 30  Chuyển lượt và tính lại hạng
+PASS 31  Lọc trạng thái và kết quả trống
+PASS 32  Merge Sort theo tên và theo lượt
+PASS 33  Pop ngăn xếp trống
+PASS 34  Giữ đúng 16 lượt gần nhất và LIFO
+PASS 35  Loại tất cả lượt xem của mã bị xóa
+PASS 36  Ghi CSV mới
+PASS 37  Mọi dòng có 8 cột
+PASS 38  Đọc lịch sử 7 cột từ bản cũ
+PASS 39  MC1 đối chiếu 2000 truy vấn, n = 10000
+PASS 40  MC2 đối chiếu 300 khoảng, n = 10000
+n = 10000 | Tạo và lập chỉ mục: 2.6604 ms
+MC1 | Băm: 0.0209 ms | Quét: 14.4496 ms
+MC2 | Nhị phân và duyệt: 0.8299 ms | Quét: 8.0297 ms
+PASS 41  MC1 đối chiếu 2000 truy vấn, n = 100000
+PASS 42  MC2 đối chiếu 300 khoảng, n = 100000
+n = 100000 | Tạo và lập chỉ mục: 44.1969 ms
+MC1 | Băm: 0.0568 ms | Quét: 592.411 ms
+MC2 | Nhị phân và duyệt: 4.894 ms | Quét: 105.169 ms
+Tổng: 42 kiểm tra đạt.

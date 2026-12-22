@@ -1,34 +1,28 @@
-MAISON LIBRARY
-He thong quan ly thu vien va muon tra tai lieu bang C++17
+MAISON LIBRARY | C++17 | Windows x64
 
-BAT DAU
-0. Giu BienDich.bat cung thu muc voi 3 file chay. Can mot bo bien dich C++17.
-   Neu may khac chua co g++ hoac MSVC day du, co the dung Python va chay trong CMD:
-   python -m pip install --target "%LOCALAPPDATA%\Programs\MaisonLibrary" ziglang==0.13.0
-   Chi can cai mot lan. Lan bien dich dau co the mat vai phut.
-   Chay KiemTra.bat truoc, kiem tra dong tong ket 28 kiem tra dat.
-1. Giai nen ThuVien_CPP.zip.
-2. Mo thu muc ThuVien.
-3. Nhan dup ChayWeb.bat.
-4. Trinh duyet mo giao dien Maison Library. Neu chua mo, vao http://127.0.0.1:8765.
-5. Giu cua so den lenh mo. Nhan Ctrl+C de dung may chu.
+1. Thử nhanh
+Giải nén toàn bộ thư mục. Nhấn Demo.bat. Bản đóng gói có sẵn MaisonWeb.exe.
+Mở http://127.0.0.1:8766 nếu trình duyệt không tự mở. Giữ cửa sổ lệnh.
+Mỗi lần chạy dùng bản sao mới của mau.csv trong %TEMP%. Dừng phiên demo cũ
+bằng Ctrl+C trước khi mở lại. Bản demo không ghi vào sach.csv của dự án.
 
-GIAO DIEN
-Tong quan | Kho tai lieu | Muon & tra | Hang cho | Phong thi nghiem DSA.
+2. Sử dụng thật
+Dừng các phiên trước trên cổng 8765. Chỉ chạy một chương trình ghi sach.csv.
+ChayWeb.bat biên dịch lại và mở http://127.0.0.1:8765.
+Chay.bat biên dịch console cho nghiệp vụ cơ bản. Bản Web có thêm Top 5.
+Có thể chạy MaisonWeb.exe từ thư mục đã giải nén rồi mở địa chỉ trên.
+Sao lưu sach.csv trước khi thay đổi dữ liệu thật.
 
-CHAY CONSOLE
-Nhan dup Chay.bat.
+3. Biên dịch và kiểm thử
+Giữ BienDich.bat trong thư mục gốc. Chọn một bộ C++17 có filesystem.
+Hỗ trợ Zig, g++ hiện đại trên PATH hoặc MSVC với Windows SDK.
+Để cài Zig bằng Python trên Windows, chạy trong CMD
+python -m pip install --target "%LOCALAPPDATA%\Programs\MaisonLibrary" ziglang==0.13.0
+Lần đầu biên dịch có thể mất vài phút. KiemTra.bat chạy 42 kiểm tra.
+Có thể chạy KiemTra.exe trực tiếp nếu chưa thay mã nguồn.
+Sau khi biên dịch Web, chạy python kiemtra/api.py để kiểm tra API trong thư mục tạm.
+Dùng Python 3.9+ cho kiểm thử API. Web và console không cần Python để vận hành.
 
-KIEM THU
-Nhan dup KiemTra.bat. Ket qua kiem thu duoc hien ngay trong cua so.
-
-CONG NGHE
-C++17, HTML, CSS, JavaScript, HTTP socket tich hop, CSV. Khong can cai Node.js, Python, database hay thu vien web ben ngoai.
-
-TAI LIEU
-DOC_TRUOC.txt: huong dan chay.
-THIET_KE.md: phan tich bai toan, Q1-Q4, kien truc va DSA.
-API.md: cac API noi bo.
-kiemtra: bo kiem thu.
-
-Du lieu nam trong sach.csv. Nen sao luu tep nay truoc khi thu nghiem nhieu thao tac.
+4. Hồ sơ
+Xem BAO_CAO.md, THIET_KE.md, KIEM_THU.md, BAN_GIAO.md và CA_NHAN.md.
+Dữ liệu mẫu có mã 101 đến 108. Mã thẻ là số nguyên dương.
