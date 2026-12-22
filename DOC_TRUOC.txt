@@ -1,0 +1,59 @@
+MAISON LIBRARY - HE THONG QUAN LY THU VIEN BANG C++17
+
+1. CHAY GIAO DIEN WEB
+
+Cach de nhat tren Windows:
+- Giai nen toan bo thu muc ThuVien.
+- Mo thu muc ThuVien.
+- Nhan dup ChayWeb.bat.
+- Cho cua so den lenh hien dong 'Thu vien dang chay tai http://127.0.0.1:8765'.
+- Trinh duyet se tu mo. Neu khong tu mo, vao Chrome va nhap http://127.0.0.1:8765.
+- Giu cua so den lenh mo trong luc su dung. Nhan Ctrl+C trong cua so do de dung may chu.
+
+Yeu cau:
+- Windows 10/11.
+- BienDich.bat tu tim Zig theo README.txt, g++ ho tro C++17 va filesystem,
+  hoac Visual Studio voi Desktop development with C++ va Windows SDK.
+- Chi can mot trong cac bo cong cu tren. Giu BienDich.bat trong thu muc ThuVien.
+
+2. CHAY GIAO DIEN CONSOLE
+
+Nhan dup Chay.bat. Day la giao dien dong lenh du phong, van dung cung bo xu ly va file sach.csv.
+
+3. KIEM THU
+
+Nhan dup KiemTra.bat. Bo kiem thu kiem tra va cham Hash Table, tim khoang, them/sua/xoa, muon/tra, FIFO, luu/nap CSV va benchmark 10.000/100.000 ban ghi.
+
+4. CAC KHU VUC TRONG GIAO DIEN WEB
+
+- Tong quan: tong tai lieu, co san, dang muon, so nguoi cho, giao dich va tai lieu duoc quan tam.
+- Kho tai lieu: them, sua, xoa, tim theo ma/ten/tac gia, loc theo khoang nam, loc trang thai, sap xep theo nam, ten va luot muon.
+- Muon & tra: ghi nhan muon, tra, dat cho va tra cuu chinh xac.
+- Hang cho: xem thu tu FIFO va huy mot luot cho.
+- Phong thi nghiem DSA: giai thich Hash Table, Sorted Array, Queue, Stack, Max-Heap, Merge Sort; chay benchmark MC1 va MC2.
+
+5. DU LIEU
+
+- sach.csv la tep du lieu chinh. C++ tu dong nap khi khoi dong va ghi lai sau moi thay doi.
+- Nen sao luu sach.csv truoc khi thu nghiem nhieu thao tac.
+- Phien ban moi co them cot luot_muon de thong ke. Tep CSV cu van duoc doc va tu chuyen sang dinh dang moi khi luu.
+- Khong mo sach.csv bang Excel trong luc chuong trinh dang ghi du lieu.
+
+6. NEU KHONG MO DUOC TRANG WEB
+
+- Kiem tra cua so den lenh co dong 'Thu vien dang chay tai http://127.0.0.1:8765' hay khong.
+- Neu bao cong 8765 dang duoc su dung, dong chuong trinh khac dang dung cong do hoac gui anh loi de doi cong.
+- Thu nhap lai http://127.0.0.1:8765 vao Chrome.
+- Neu Windows Firewall hoi quyen truy cap mang, chi cho phep tren mang Private. Ung dung chi lang nghe tai 127.0.0.1, khong mo cho may khac trong mang.
+
+7. MA NGUON
+
+- main.cpp: giao dien console.
+- server.cpp: may chu HTTP C++ va API noi bo.
+- web/index.html: giao dien HTML, CSS va JavaScript.
+- thuvien.h: DSA Core va nghiep vu.
+- luutru.h: Persistence CSV.
+- kiemtra/test.cpp: kiem thu tu dong.
+- THIET_KE.md: bai toan, so sanh Q1-Q4, kien truc va giai thich DSA.
+
+Ma nguon khong chen comment trong code theo yeu cau cua nguoi hoc.

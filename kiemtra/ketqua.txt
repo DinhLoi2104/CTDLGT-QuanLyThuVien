@@ -1,0 +1,35 @@
+PASS 1  Thư viện rỗng
+PASS 2  Ba mã cùng ô băm
+PASS 3  Tìm qua va chạm
+PASS 4  Từ chối mã trùng
+PASS 5  Chặn dữ liệu sai
+PASS 6  Cùng năm, tăng theo mã
+PASS 7  Hai biên và khoảng rỗng
+PASS 8  Xóa giữa chuỗi băm
+PASS 9  Thao tác sai trạng thái
+PASS 10  Mượn, chặn mượn kép và đếm lượt
+PASS 11  Ba người chờ
+PASS 12  Chặn đặt trùng
+PASS 13  Hủy giữa hàng
+PASS 14  Trả sai thẻ
+PASS 15  Sửa năm và cập nhật vị trí
+PASS 16  Ghi và đọc lại cả số lượt mượn
+PASS 17  Chuyển đúng lượt và tăng bộ đếm mượn
+PASS 18  Hết hàng chờ
+PASS 19  Giữ 5 giao dịch mới nhất
+PASS 20  Ghi đè và khôi phục lịch sử
+PASS 21  Đọc tương thích CSV phiên bản cũ
+PASS 22  CSV lỗi không thay dữ liệu đang dùng
+PASS 23  Mở rộng bảng băm
+PASS 24  Xóa khỏi cả hai chỉ mục
+PASS 25  MC1 đối chiếu 2000 truy vấn, n = 10000
+PASS 26  MC2 đối chiếu 300 khoảng, n = 10000
+n = 10000 | Tạo và lập chỉ mục: 10.924 ms
+MC1 | Băm: 0.027672 ms | Quét: 11.8661 ms
+MC2 | Nhị phân và duyệt: 0.477921 ms | Quét: 2.86552 ms
+PASS 27  MC1 đối chiếu 2000 truy vấn, n = 100000
+PASS 28  MC2 đối chiếu 300 khoảng, n = 100000
+n = 100000 | Tạo và lập chỉ mục: 162.199 ms
+MC1 | Băm: 0.040461 ms | Quét: 809.034 ms
+MC2 | Nhị phân và duyệt: 10.2954 ms | Quét: 163.962 ms
+Tổng: 28 kiểm tra đạt.

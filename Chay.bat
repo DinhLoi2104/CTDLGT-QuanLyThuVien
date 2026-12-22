@@ -1,0 +1,15 @@
+@echo off
+setlocal
+cd /d "%~dp0"
+chcp 65001 >nul
+call BienDich.bat "main.cpp" "ThuVien.exe"
+if errorlevel 1 goto failed
+
+.\ThuVien.exe
+set "result=%errorlevel%"
+pause
+exit /b %result%
+:failed
+echo Bien dich that bai.
+pause
+exit /b 1
